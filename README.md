@@ -1,5 +1,7 @@
 # Hey Frankie! — tema para PirateBox
 
+> Modificación de entorno PirateBox.
+
 Personalización completa de una PirateBox con estética **terminal / net-art**: fondo oscuro, tipografía monoespaciada y acentos neón. Incluye portada, tema del foro, listado de archivos tipo "biblioteca" y un contador de visitantes.
 
 > Proyecto offline: pensado para una red WiFi local sin internet, sin registros y sin rastreo.
