@@ -1,0 +1,218 @@
+/* Hey Frankie! :: tema para el foro (Kareha / futaba mode)
+   Copiar a /board/css/heyfrankie.css y activarlo como tema por defecto. */
+
+:root{
+  --bg:#0a0a0a; --panel:#101010; --panel2:#161616; --border:#2a2a2a;
+  --text:#c8cfd8; --soft:#8a939e; --muted:#5a636c;
+  --green:#3aaa64; --neon:#3aff00; --yellow:#e7ff00; --red:#ff2e00; --white:#f2f2f0;
+  --mono:ui-monospace,"Space Mono","IBM Plex Mono","Cascadia Mono","Courier New",monospace;
+}
+
+html, body{
+  background:var(--bg) !important;
+  color:var(--text) !important;
+  font-family:var(--mono) !important;
+  font-size:15px;
+  line-height:1.6;
+  -webkit-text-size-adjust:100%;
+  text-size-adjust:100%;
+  margin:0;
+  padding:0;
+}
+body{
+  border-top:4px solid var(--red);
+  padding:0 0 40px !important;
+  overflow-wrap:break-word;
+}
+body::after{
+  content:"";
+  position:fixed; inset:0; pointer-events:none; z-index:9999;
+  background:repeating-linear-gradient(to bottom,
+    rgba(255,255,255,.012) 0, rgba(255,255,255,.012) 1px,
+    transparent 1px, transparent 3px);
+}
+
+a{color:var(--neon) !important; text-decoration:none}
+a:hover{color:var(--yellow) !important}
+hr{border:0; border-top:1px solid var(--border); margin:18px 12px}
+img{border:1px solid var(--border); max-width:100%}
+
+/* Formularios */
+input, textarea, select{
+  background:var(--bg) !important;
+  color:var(--text) !important;
+  border:1px solid var(--border) !important;
+  font-family:var(--mono) !important;
+  font-size:13.5px;
+  padding:6px 8px;
+  border-radius:0;
+}
+input:focus, textarea:focus{
+  border-color:var(--green) !important;
+  outline:none;
+}
+input[type=submit], input[type=button], button{
+  background:var(--panel2) !important;
+  color:var(--neon) !important;
+  border:1px solid var(--green) !important;
+  font-family:var(--mono) !important;
+  font-weight:700;
+  letter-spacing:1px;
+  padding:7px 14px;
+  cursor:pointer;
+  text-transform:uppercase;
+}
+input[type=submit]:hover, input[type=button]:hover, button:hover{
+  background:var(--neon) !important;
+  color:var(--bg) !important;
+}
+
+/* Barra de temas + home */
+.adminbar{
+  float:right; clear:both; text-align:right;
+  background:var(--panel);
+  border:1px solid var(--border);
+  color:var(--soft);
+  font-size:12px;
+  padding:6px 10px;
+  margin:12px 12px 0;
+}
+.adminbar a{color:var(--green) !important}
+.adminbar a:hover{color:var(--yellow) !important}
+
+/* Logo / cabecera */
+.logo{
+  clear:both;
+  text-align:center;
+  font-size:0;              /* oculta el texto "PirateBox board" */
+  padding:26px 12px 10px;
+  line-height:1.2;
+}
+.logo img{display:none}
+.logo::before{
+  content:"Hey Frankie!";
+  display:block;
+  font-size:1.9rem;
+  font-weight:700;
+  letter-spacing:2px;
+  color:var(--white);
+}
+.logo::after{
+  content:":: board :: share freely ::";
+  display:block;
+  font-size:.72rem;
+  letter-spacing:3px;
+  color:var(--neon);
+  margin-top:4px;
+}
+
+.theader{
+  background:var(--panel2) !important;
+  color:var(--white) !important;
+  border:1px solid var(--border);
+  text-align:center;
+  padding:4px;
+  width:100%;
+  box-sizing:border-box;
+}
+.theader a{color:var(--neon) !important}
+
+/* Área de posteo */
+.postarea{text-align:center; margin:0 12px}
+.postarea table{margin:0 auto; text-align:left}
+.postblock{
+  background:var(--panel2) !important;
+  color:var(--green) !important;
+  font-weight:700;
+  border:1px solid var(--border);
+  padding:5px 10px;
+}
+.postarea td{border:1px solid var(--border); padding:5px 8px}
+.rules{font-size:.72em; color:var(--soft)}
+
+/* Posts */
+.reply{
+  background:var(--panel) !important;
+  color:var(--text) !important;
+  border:1px solid var(--border);
+  border-left:3px solid var(--green);
+  margin:12px;
+  padding:12px 14px;
+}
+.filetitle{
+  background:inherit !important;
+  color:var(--yellow) !important;
+  font-weight:700;
+  font-size:1.15em;
+}
+.replytitle{
+  color:var(--white) !important;
+  font-weight:700;
+  font-size:1.1em;
+}
+.postername, .commentpostername{color:var(--neon) !important; font-weight:700}
+.postertrip{color:var(--green) !important}
+.unkfunc{background:transparent !important; color:var(--green) !important}
+.oldpost{color:var(--red) !important; font-weight:700}
+.omittedposts, .abbrev{color:var(--muted) !important}
+.filesize{color:var(--soft) !important; text-decoration:none}
+.thumbnailmsg{color:var(--soft) !important; font-size:.8em}
+.thumb{border:1px solid var(--border) !important}
+.doubledash{color:var(--green) !important}
+.nothumb{background:var(--panel2) !important; border:2px dashed var(--border) !important; color:var(--soft)}
+
+/* Borrado / gestión */
+.dellist, .delbuttons{text-align:center; color:var(--soft); font-weight:700}
+.passvalid{background:var(--panel2) !important; color:var(--white) !important}
+.managehead{background:var(--panel2) !important; color:var(--yellow) !important; padding:2px}
+.postlists{background:var(--panel) !important; color:var(--text) !important}
+.row1{background:#0e0e0e !important; color:var(--text) !important}
+.row2{background:#131313 !important; color:var(--text) !important}
+.highlight{background:var(--panel2) !important; color:var(--white) !important; border:2px dashed var(--green) !important}
+.userdelete{color:var(--soft)}
+
+/* Tablas de navegación (previous/next) */
+table{border-color:var(--border) !important}
+table[border] td, table[border] th{border:1px solid var(--border) !important}
+
+/* Footer del board */
+.footer{
+  text-align:center;
+  font-size:12px;
+  font-family:var(--mono) !important;
+  color:var(--muted) !important;
+  padding:22px 0;
+}
+.footer a{color:var(--muted) !important}
+.footer a:hover{color:var(--yellow) !important}
+
+/* ---- Responsive ---- */
+@media (max-width:640px){
+  body{padding:0 0 28px !important; font-size:14px}
+  .adminbar{float:none; text-align:center; margin:8px}
+  .logo{padding:18px 8px 8px}
+  .logo::before{font-size:1.5rem; letter-spacing:1px}
+  .logo::after{font-size:.66rem; letter-spacing:2px}
+  hr{margin:12px 8px}
+  .postarea{margin:0 8px}
+  .postarea table, .postarea tbody, .postarea tr, .postarea td{
+    display:block; width:100%; box-sizing:border-box;
+  }
+  .postarea td{border:0; padding:2px 0}
+  .postblock{border:1px solid var(--border); margin-top:8px}
+  .postarea input, .postarea textarea{
+    width:100% !important; max-width:100%; box-sizing:border-box;
+  }
+  .postarea input[type=submit]{width:auto !important; margin-top:6px}
+  .rules{font-size:.68em}
+  .reply{margin:10px 0; padding:10px}
+  .thumb{float:none !important; margin:4px 0 !important; display:block}
+  .nothumb{float:none !important; margin:6px 0 !important}
+  .userdelete{float:none; text-align:left; white-space:normal}
+  table{max-width:100%}
+  .theader{font-size:.85em}
+  .footer{padding:16px 8px}
+}
+@media (prefers-reduced-motion: reduce){
+  *{scroll-behavior:auto}
+}

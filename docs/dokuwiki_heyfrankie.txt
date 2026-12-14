@@ -1,0 +1,110 @@
+====== Hey Frankie! (PirateBox) ======
+
+Memoria y documentación de la personalización de una PirateBox. Versión pública y sanitizada, **sin credenciales** ni datos sensibles.
+
+----
+
+====== 1. Contexto del dispositivo ======
+
+  * **PirateBox** accesible por el host %%piratebox.lan%% (AP WiFi local).
+  * **SO:** MIPS, Linux 3.3.8, **lighttpd**, **Dropbear SSH**, **solo Python 2.7.3** (%%/usr/bin/python%%), shell busybox %%ash%%. **Sin RTC** (fecha 1970).
+  * **WiFi:** SSID %%Frankie%%, abierta (sin clave).
+  * **Almacenamiento:** USB en %%/mnt/usb/PirateBox%%.
+  * Document root de lighttpd: %%/opt/piratebox/www%%.
+  * %% /opt/piratebox/share %% → %% /mnt/usb/PirateBox %% (symlink).
+  * %% /Shared %% → %% share/Shared %%; %% /content %% → %% share/content %%; %% /board %% → %% share/board %%.
+
+====== 2. Acceso y mantenimiento ======
+
+  * Acceso administrativo por **SSH** con un usuario dedicado. **Las credenciales se gestionan fuera de este repositorio.**
+  * Respaldo de recuperación por **consola serie** (útil si SSH o la red no levantan). No se documentan métodos sensibles.
+  * Usar estos accesos solo dentro de la red local.
+
+====== 3. Transferencia de archivos ======
+
+El equipo suele tener solo Python 2; se sirve desde el computador y se descarga con %%wget%%.
+
+<code bash>
+# En el computador, dentro del proyecto
+python3 -m http.server 8000 --bind <IP-DEL-PC> --directory .
+
+# En la PirateBox
+cd /tmp
+wget -qO archivo http://<IP-DEL-PC>:8000/archivo
+
+# Detener el servidor
+fuser -k 8000/tcp
+</code>
+
+> **Importante:** no usar %%pkill -f "http.server 8000"%%, porque puede matar la propia shell remota.
+
+====== 4. Portada (front page) ======
+
+  * Instalada en %% /mnt/usb/PirateBox/content/index.html %%: **autocontenida** (HTML + CSS + JS), sin CDN.
+  * Se sirve en %%http://piratebox.lan/%% (redirect) y %%/content/%%.
+  * Estética net-art/terminal: fondo oscuro, mono, verde neón, amarillo y rojo.
+  * Logo: **bombillo blanco con filamento ámbar sobre libros apilados**; título **"Hey Frankie!"**.
+  * Secciones: %%INICIO / CHAT / ARCHIVOS / FORO / SUBIR / ACERCA%%.
+  * Barra lateral: %%RED//INFO%%, %%ESTADO//STATUS%%, %%VISITANTES//VISITS%%, %%REGLAS//RULES%%.
+  * **Privacidad:** no se muestra la IP del AP en la portada; se usa el host %%piratebox.lan%%.
+
+====== 5. Foro (Kareha) ======
+
+  * Tema en %% /mnt/usb/PirateBox/board/css/futaba.css %% reemplazado por %%heyfrankie.css%%.
+  * El CSS oculta el logo viejo y usa %%::before%% con %% "Hey Frankie! :: board :: share freely" %%.
+  * **Ojo:** %%/board/%% sirve el **%%index.html%% estático** (por %%index-file.names%%), no el script %%kareha.pl%%.
+  * **Viewport:** se añadió %%<meta name="viewport" content="width=device-width, initial-scale=1">%% en %%board/templates.pl%% (páginas dinámicas) y en %%board/index.html%% (portada estática).
+  * **Responsive:** breakpoint %%640px%%: formulario apilado, inputs/textarea al 100%%, imágenes sin flotar, %%overflow-wrap%%. El tema se copió a %%burichan.css%%, %%gurochan.css%% y %%photon.css%%, así cualquier selector es responsivo.
+  * Verificado **sin desbordamiento** a 390, 360 y 320 px.
+
+====== 6. Contador de visitas ======
+
+  * CGI en %% /opt/piratebox/www/cgi-bin/visits.py %% (%%chmod 755%%).
+  * Compatible Python 2/3, shebang %% /usr/bin/python %%.
+  * Persistencia en %% /opt/piratebox/share/visits.count %% (→ %% /mnt/usb/PirateBox/visits.count %%), iniciado en **0**.
+
+====== 7. Biblioteca (/Shared/) ======
+
+Se reestilizó el listado de archivos de lighttpd como **"Biblioteca"**, con el mismo lenguaje visual de la portada.
+
+===== 7.1 Configuración del dir-listing =====
+
+<code>
+server.dir-listing = "enable"
+dir-listing.external-css = "/content/css/page_style.css"
+dir-listing.show-header = "enable"
+dir-listing.encode-header = "disable"
+dir-listing.hide-header-file = "enable"
+dir-listing.show-readme = "enable"
+dir-listing.encode-readme = "disable"
+dir-listing.hide-readme-file = "enable"
+dir-listing.set-footer = " "
+</code>
+
+La cabecera y el pie de cada listado se inyectan desde **%%HEADER.txt%%** y **%%README.txt%%** de cada carpeta. %%HEADER.txt%% abre %%<div class="container"><div class="card">%% y %%README.txt%% los cierra y añade el footer. **Hay que conservar esos %%div%% de cierre.**
+
+===== 7.2 Cambios realizados =====
+
+  * **84 carpetas** en %%/Shared/%%; sus %%HEADER.txt%% y %%README.txt%% eran idénticos (verificado por md5) y se unificaron.
+  * Cabecera: logo tipográfico %%Hey Frankie!%% + %%PirateBox :: Biblioteca%%, nav %%INICIO/CHAT/ARCHIVOS/FORO/SUBIR/ACERCA%%.
+  * Pie: %%> Biblioteca Hey Frankie! | comparte libremente | sin internet, sin registros%%.
+  * Se reemplazó %% /content/css/page_style.css %% por el tema oscuro "biblioteca": variables %%:root%%, borde rojo, scanlines, panel %%BIBLIOTECA // LIBRARY%% vía %%.card::before%%, tabla tipo catálogo, icono de libro en CSS y pie. **Sin JavaScript.**
+  * **Viewport:** restaurado en %%HEADER.txt%%. Breakpoints: %%820px%% (oculta Fecha/Tipo) y %%520px%% (compacta). Verificado sin desbordamiento a 390, 360 y 320 px.
+
+===== 7.3 Respaldos =====
+
+^ Elemento ^ Respaldo ^
+| CSS de archivos | %% /mnt/usb/PirateBox/content/css/page_style.css.bak %% |
+| HEADER boilerplate original | %% /mnt/usb/PirateBox/tmp/HEADER.txt.orig %% |
+| README boilerplate original | %% /mnt/usb/PirateBox/tmp/README.txt.orig %% |
+| Portada original | %% /mnt/usb/PirateBox/content/index.html.bak %% |
+| CSS foro original | %% /mnt/usb/PirateBox/board/css/futaba.css.bak %% |
+| Template del foro | %% /mnt/usb/PirateBox/board/templates.pl.bak %% |
+| Portada estática del foro | %% /mnt/usb/PirateBox/board/index.html.bak %% |
+| CSS alternativos (originales) | %% /mnt/usb/PirateBox/tmp/{burichan,gurochan,photon}.css.orig %% |
+
+====== 8. Notas de seguridad ======
+
+  * Este repositorio **no contiene credenciales** (usuarios, claves, tokens ni configuración de acceso).
+  * No se publican detalles de accesos de recuperación ni de servicios administrativos.
+  * Al hacer fork, revisa tus respaldos: pueden contener configuración local.

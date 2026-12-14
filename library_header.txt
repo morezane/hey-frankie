@@ -1,0 +1,22 @@
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#0a0a0a" />
+<header id="header">
+  <div class="container header-inner">
+    <a id="logo" href="/content/">
+      <span class="logo-name">Hey Frankie!</span>
+      <span class="logo-desc">PirateBox :: Biblioteca</span>
+    </a>
+    <nav id="top-nav" aria-label="Secciones">
+      <ul>
+        <li><a href="/content/">INICIO</a></li>
+        <li><a href="/content/#chat">CHAT</a></li>
+        <li><a href="/Shared/" class="current">ARCHIVOS</a></li>
+        <li><a href="/board/">FORO</a></li>
+        <li><a href="http://piratebox.lan:8080">SUBIR</a></li>
+        <li><a href="/content/#acerca">ACERCA</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<div class="container">
+  <div class="card">

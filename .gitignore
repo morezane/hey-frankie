@@ -1,0 +1,14 @@
+# Respaldos y temporales
+*.bak
+*.orig
+*.pre-responsive.bak
+*.swp
+*~
+.DS_Store
+
+# Credenciales / notas privadas
+*.secret
+.env
+
+# Sistema
+Thumbs.db

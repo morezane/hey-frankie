@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hey Frankie! :: PirateBox — Share Freely</title>
+<meta name="description" content="Hey Frankie! — PirateBox: red WiFi offline para compartir archivos y chatear de forma anónima. Sin internet, sin registros.">
+<style>
+:root{
+  --bg:#0a0a0a; --bg-panel:#101010; --bg-panel-2:#161616;
+  --border:#2a2a2a; --text:#c8cfd8; --text-soft:#8a939e; --muted:#5a636c;
+  --green:#3aaa64; --green-neon:#3aff00; --yellow:#e7ff00; --red:#ff2e00; --white:#f2f2f0;
+  --mono:ui-monospace,"Space Mono","IBM Plex Mono","Cascadia Mono","Courier New",monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--mono);background:var(--bg);color:var(--text);
+  font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;position:relative;
+}
+body::after{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:9999;
+  background:repeating-linear-gradient(to bottom,rgba(255,255,255,.012) 0,rgba(255,255,255,.012) 1px,transparent 1px,transparent 3px);
+}
+a{color:var(--green-neon);text-decoration:none}
+a:hover{color:var(--yellow)}
+img{max-width:100%;display:block}
+.container{width:90%;max-width:1280px;margin:0 auto}
+.muted{color:var(--muted)}
+
+/* HEADER */
+.header{background:var(--bg);border-top:4px solid var(--red);border-bottom:1px solid var(--border);padding:38px 0 28px}
+.header-inner{display:flex;flex-wrap:wrap;align-items:center;gap:26px}
+.logo{width:120px;height:120px;border:3px solid var(--green);background:#000;flex:0 0 auto}
+.logo svg{width:100%;height:100%;display:block}
+.profile{flex:1 1 320px}
+.profile .name{font-size:clamp(24px,3.6vw,42px);font-weight:700;color:var(--white);letter-spacing:1px;line-height:1.05}
+.profile .desc{color:var(--green-neon);font-size:clamp(12px,1.6vw,16px);letter-spacing:2px;margin:8px 0 12px}
+.mininav{list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.mininav a{display:inline-flex;align-items:center;justify-content:center;min-width:38px;height:38px;padding:0 8px;
+  background:var(--bg-panel-2);border:1px solid var(--border);color:var(--green);font-size:12px;font-weight:700;transition:all .2s}
+.mininav a:hover{background:var(--green-neon);border-color:var(--green-neon);color:var(--bg)}
+.btn-cta{display:inline-block;background:var(--red);border:1px solid var(--red);color:var(--white);font-weight:700;
+  padding:12px 18px;letter-spacing:1px;font-size:14px;text-transform:uppercase;margin-left:auto;transition:all .2s}
+.btn-cta:hover{background:var(--green-neon);border-color:var(--green-neon);color:var(--bg)}
+.pulse{animation:pulse 1.2s infinite}
+
+/* NAV */
+.topnav{background:var(--bg-panel);border-bottom:1px solid var(--border);padding:9px 0;position:sticky;top:0;z-index:1000}
+.topnav ul{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:2px}
+.topnav a{display:inline-flex;align-items:center;justify-content:center;min-width:34px;padding:5px 12px;color:var(--text-soft);
+  font-weight:700;letter-spacing:1px;font-size:13px;border:1px solid transparent;transition:all .15s}
+.topnav a:hover,.topnav a.on{color:var(--bg);background:var(--green-neon);border-color:var(--green-neon)}
+.topnav a.mark{color:var(--red)}
+
+/* GRID */
+.main{padding:38px 0 56px}
+.main-grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:30px;align-items:start}
+
+/* PANELS */
+.panel{background:var(--bg-panel);border:1px solid var(--border);margin-bottom:26px}
+.panel-head{display:flex;align-items:center;gap:12px;padding:12px 20px;border-bottom:1px solid var(--border);background:var(--bg-panel-2)}
+.panel-head h2{font-size:16px;color:var(--white);letter-spacing:1px;text-transform:uppercase;font-weight:700}
+.panel-head .bullet{color:var(--green-neon);font-weight:700}
+.panel-head .blink{color:var(--green-neon);margin-left:auto;animation:blink 1s steps(1) infinite}
+.panel-body{padding:22px 20px}
+.panel-body p{margin-bottom:14px}
+.panel-body p:last-child{margin-bottom:0}
+.panel-body strong{color:var(--white)}
+
+/* SHOUTBOX */
+.shoutbox{height:230px;overflow-y:auto;background:var(--bg-panel-2);border:1px solid var(--border);padding:12px 14px;
+  font-size:13.5px;margin-bottom:14px;scrollbar-color:var(--green) var(--bg-panel-2)}
+.shoutbox .msg{border-bottom:1px dashed #222;padding:6px 0;word-break:break-word}
+.shoutbox .msg:last-child{border-bottom:0}
+.sb-form{display:flex;flex-wrap:wrap;gap:8px}
+.sb-form input[type=text]{flex:1 1 140px;min-width:0;background:var(--bg);border:1px solid var(--border);color:var(--text);
+  padding:9px 10px;font-family:var(--mono);font-size:13.5px}
+.sb-form input[type=text]:focus{outline:none;border-color:var(--green)}
+.sb-form input.nick{flex:0 1 130px}
+.button{background:var(--bg-panel-2);border:1px solid var(--green);color:var(--green-neon);padding:9px 16px;
+  font-family:var(--mono);font-weight:700;font-size:13px;cursor:pointer;letter-spacing:1px;transition:all .2s}
+.button:hover:not(:disabled){background:var(--green-neon);color:var(--bg)}
+.button:disabled{opacity:.5;cursor:wait}
+.sb-colors{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px;font-size:12px;color:var(--text-soft);align-items:center}
+.sb-colors label{display:inline-flex;align-items:center;gap:4px;cursor:pointer}
+.c-def{color:var(--text)} .c-blue{color:#4aa3ff} .c-green{color:var(--green-neon)} .c-orange{color:#ffa040} .c-red{color:#ff5a3c}
+
+/* CARDS (accesos) */
+.grid-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px;padding:20px}
+.card{background:var(--bg-panel-2);border:1px solid var(--border);overflow:hidden;transition:transform .18s,box-shadow .18s,border-color .18s}
+.card-link{display:block;height:100%;color:var(--text)}
+.card:hover{transform:translateY(-3px);border-color:var(--green);box-shadow:4px 4px 0 rgba(58,170,100,.35)}
+.card-img{position:relative;aspect-ratio:16/10;overflow:hidden;background:
+  radial-gradient(circle at 30% 30%,rgba(58,255,0,.12),transparent 60%),
+  repeating-linear-gradient(45deg,#0c0c0c 0,#0c0c0c 8px,#111 8px,#111 16px);
+  display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:34px;color:var(--green)}
+.card:hover .card-img{color:var(--green-neon)}
+.card-img .ribbon{position:absolute;top:10px;right:10px;background:var(--red);color:var(--white);font-size:11px;
+  font-weight:700;padding:3px 8px;letter-spacing:1px;text-transform:uppercase;z-index:2}
+.card-body{padding:13px 15px 15px}
+.card-title{font-size:15px;color:var(--white);margin-bottom:5px;font-weight:700}
+.card-summary{font-size:12.5px;color:var(--text-soft);margin-bottom:9px;line-height:1.5}
+.card-more{display:inline-block;color:var(--green-neon);font-size:12px;font-weight:700;letter-spacing:1px}
+
+/* SIDEBAR BOXES */
+.secondary{display:flex;flex-direction:column;gap:20px}
+.box{background:var(--bg-panel);border:1px solid var(--border)}
+.box-head{padding:9px 14px;background:var(--bg-panel-2);border-bottom:1px solid var(--border);color:var(--yellow);
+  font-size:12.5px;font-weight:700;letter-spacing:1px}
+.box-body{padding:15px 14px;font-size:13.5px}
+.box-body p{margin-bottom:9px}
+.box-body p:last-child{margin-bottom:0}
+.lbl{color:var(--muted);font-weight:700;margin-right:4px}
+.box .note{font-size:11.5px;color:var(--muted);margin-top:6px}
+.led{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--green-neon);margin-right:5px;
+  box-shadow:0 0 6px var(--green-neon);vertical-align:middle}
+.led.off{background:var(--red);box-shadow:0 0 6px var(--red)}
+
+/* VISITANTES */
+.visitors{text-align:center}
+.visit-count{font-size:44px;line-height:1;font-weight:700;color:var(--green-neon);letter-spacing:3px;
+  text-shadow:0 0 12px rgba(58,255,0,.45);margin:6px 0 8px}
+.visitors .note{color:var(--muted);font-size:11.5px;margin:0}
+
+/* RULES */
+.rules{list-style:none;font-size:13px}
+.rules li{position:relative;padding-left:18px;margin-bottom:9px}
+.rules li::before{content:">";position:absolute;left:0;color:var(--green-neon);font-weight:700}
+.rules li:last-child{margin-bottom:0}
+
+@keyframes blink{50%{opacity:0}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+
+@media(max-width:992px){
+  .main-grid{grid-template-columns:1fr}
+  .secondary{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+  .header-inner{justify-content:center;text-align:center}
+  .btn-cta{margin-left:0}
+  .mininav{justify-content:center}
+}
+@media(max-width:640px){
+  .grid-cards{grid-template-columns:1fr;padding:14px}
+  .header{padding:26px 0 20px}
+  .topnav{position:static}
+  .topnav a{font-size:12px;padding:4px 8px}
+}
+@media(prefers-reduced-motion:reduce){
+  .blink,.pulse{animation:none} html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<header class="header" id="inicio">
+  <div class="container header-inner">
+    <a href="#inicio" class="logo" aria-label="Hey Frankie! PirateBox">
+      <svg viewBox="0 0 100 100" role="img" aria-label="PirateBox — bombillo blanco sobre libros apilados">
+        <g>
+          <circle cx="50" cy="21" r="11.5" fill="#f2f2f0" stroke="#0a0a0a" stroke-width="1.5"/>
+          <line x1="47" y1="29" x2="47" y2="20" stroke="#8a5a00" stroke-width="1.2"/>
+          <line x1="53" y1="29" x2="53" y2="20" stroke="#8a5a00" stroke-width="1.2"/>
+          <path d="M47 20 l1.5 -2 l2 3 l2 -3 l1.5 2" fill="none" stroke="#8a5a00" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+          <rect x="44" y="30" width="12" height="6" rx="1.2" fill="#f2f2f0" stroke="#0a0a0a" stroke-width="1.5"/>
+          <line x1="45" y1="32" x2="55" y2="32" stroke="#0a0a0a" stroke-width="1"/>
+          <line x1="45" y1="34" x2="55" y2="34" stroke="#0a0a0a" stroke-width="1"/>
+        </g>
+        <rect x="16" y="76" width="68" height="12" rx="1" fill="#3aaa64" stroke="#0a0a0a" stroke-width="1.5"/>
+        <line x1="24" y1="77" x2="24" y2="87" stroke="#0a0a0a" stroke-width="1.5"/>
+        <line x1="76" y1="77" x2="76" y2="87" stroke="#0a0a0a" stroke-width="1.5"/>
+        <rect x="20" y="63" width="60" height="12" rx="1" fill="#e7ff00" stroke="#0a0a0a" stroke-width="1.5"/>
+        <line x1="28" y1="64" x2="28" y2="74" stroke="#0a0a0a" stroke-width="1.5"/>
+        <rect x="14" y="50" width="72" height="12" rx="1" fill="#ff2e00" stroke="#0a0a0a" stroke-width="1.5"/>
+        <line x1="22" y1="51" x2="22" y2="61" stroke="#0a0a0a" stroke-width="1.5"/>
+        <rect x="24" y="37" width="52" height="12" rx="1" fill="#3aff00" stroke="#0a0a0a" stroke-width="1.5"/>
+        <path d="M62 38 v10 l3 -3 l3 3 v-10" fill="#0a0a0a"/>
+      </svg>
+    </a>
+    <div class="profile">
+      <h1 class="name">Hey Frankie!</h1>
+      <p class="desc">PirateBox&nbsp;::&nbsp;Share&nbsp;Freely&nbsp;::&nbsp;Offline</p>
+      <ul class="mininav">
+        <li><a href="#chat">chat</a></li>
+        <li><a href="/Shared/" title="Archivos">files</a></li>
+        <li><a href="/board/" title="Foro">forum</a></li>
+        <li><a href="http://piratebox.lan:8080" class="up-link" title="Subir">upload</a></li>
+        <li><a href="#acerca">about</a></li>
+      </ul>
+    </div>
+    <a class="btn-cta up-link" href="http://piratebox.lan:8080"><span class="pulse">&gt;</span> SUBIR ARCHIVO</a>
+  </div>
+</header>
+
+<nav class="topnav" aria-label="Secciones">
+  <div class="container">
+    <ul>
+      <li><a href="#inicio" class="on">INICIO</a></li>
+      <li><a href="#chat">CHAT</a></li>
+      <li><a href="#comparte">ARCHIVOS</a></li>
+      <li><a href="/board/">FORO</a></li>
+      <li><a href="http://piratebox.lan:8080" class="up-link">SUBIR</a></li>
+      <li><a href="#acerca">ACERCA</a></li>
+      <li><a href="#estado" class="mark">*</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main class="main">
+  <div class="container main-grid">
+
+    <!-- COLUMNA PRINCIPAL -->
+    <div class="primary">
+
+      <!-- BIENVENIDA -->
+      <section class="panel" id="bienvenida">
+        <div class="panel-head">
+          <span class="bullet">01</span>
+          <h2>Bienvenid@ a la red</h2>
+          <span class="blink">▮</span>
+        </div>
+        <div class="panel-body">
+          <p>Estás conectado a <strong>Hey Frankie!</strong>, un <strong>PirateBox</strong>: una isla WiFi autónoma hecha para <strong>compartir archivos</strong> y <strong>conversar</strong> con quienes están cerca, de forma <strong>anónima</strong>.</p>
+          <p>Esta red es <strong>offline a propósito</strong>: no hay internet, no hay cuentas y no se registran datos. Todo queda entre tú y el dispositivo. Sube imágenes, audio, video, documentos o lo que quieras, y chatea en el muro de abajo.</p>
+          <p class="muted">Nada ilegal ni tenebroso por aquí: es un espacio social de cacharreo y cultura libre.</p>
+        </div>
+      </section>
+
+      <!-- CHAT -->
+      <section class="panel" id="chat">
+        <div class="panel-head">
+          <span class="bullet">02</span>
+          <h2>Chat / Muro</h2>
+          <span class="blink">▮</span>
+        </div>
+        <div class="panel-body">
+          <div id="shoutbox" class="shoutbox"><p class="muted">Cargando mensajes…</p></div>
+          <form id="sb_form" class="sb-form" autocomplete="off">
+            <input type="text" name="name" class="nick" value="Anonymous" maxlength="20" placeholder="Apodo" aria-label="Apodo">
+            <input type="text" name="data" class="message" maxlength="200" placeholder="Escribe un mensaje…" aria-label="Mensaje">
+            <input type="hidden" name="timestamp" id="timestamp">
+            <input type="hidden" name="color" id="colorField" value="def">
+            <button type="submit" class="button" id="send-button">Enviar</button>
+          </form>
+          <div class="sb-colors">
+            <span>Color:</span>
+            <label class="c-def"><input type="radio" name="colopt" value="def" checked>normal</label>
+            <label class="c-blue"><input type="radio" name="colopt" value="blue">azul</label>
+            <label class="c-green"><input type="radio" name="colopt" value="green">verde</label>
+            <label class="c-orange"><input type="radio" name="colopt" value="orange">naranja</label>
+            <label class="c-red"><input type="radio" name="colopt" value="red">rojo</label>
+          </div>
+        </div>
+      </section>
+
+      <!-- COMPARTE -->
+      <section class="panel" id="comparte">
+        <div class="panel-head">
+          <span class="bullet">03</span>
+          <h2>Comparte y explora</h2>
+          <span class="blink">▮</span>
+        </div>
+        <div class="grid-cards">
+          <article class="card">
+            <a class="card-link" href="http://piratebox.lan:8080" data-up>
+              <div class="card-img"><span>[ &uarr; ]</span><span class="ribbon">upload</span></div>
+              <div class="card-body">
+                <h3 class="card-title">Subir archivos</h3>
+                <p class="card-summary">Suelta aquí imágenes, audio, video o documentos. Sin registro, sin vueltas.</p>
+                <span class="card-more">subir&nbsp;&gt;&gt;</span>
+              </div>
+            </a>
+          </article>
+          <article class="card">
+            <a class="card-link" href="/Shared/">
+              <div class="card-img"><span>{ / }</span><span class="ribbon">files</span></div>
+              <div class="card-body">
+                <h3 class="card-title">Archivos compartidos</h3>
+                <p class="card-summary">Explora y descarga lo que la gente dejó en esta red local.</p>
+                <span class="card-more">abrir&nbsp;&gt;&gt;</span>
+              </div>
+            </a>
+          </article>
+          <article class="card">
+            <a class="card-link" href="/board/">
+              <div class="card-img"><span>[ &gt;_ ]</span><span class="ribbon">forum</span></div>
+              <div class="card-body">
+                <h3 class="card-title">Foro / Tablón</h3>
+                <p class="card-summary">Deja un mensaje, una idea o coordina un intercambio con otros nodos.</p>
+                <span class="card-more">entrar&nbsp;&gt;&gt;</span>
+              </div>
+            </a>
+          </article>
+        </div>
+      </section>
+
+      <!-- ACERCA -->
+      <section class="panel" id="acerca">
+        <div class="panel-head">
+          <span class="bullet">04</span>
+          <h2>Acerca de PirateBox</h2>
+          <span class="blink">▮</span>
+        </div>
+        <div class="panel-body">
+          <p>Inspirada en la radio pirata y el movimiento de cultura libre, <strong>PirateBox</strong> es un dispositivo móvil y autónomo de colaboración y <strong>compartición de archivos</strong>. Usa software libre (FLOSS) para crear redes inalámbricas donde se pueden intercambiar imágenes, video, audio y documentos de forma anónima.</p>
+          <p>Está pensada para ser <strong>segura y privada</strong>: no requiere login, no guarda datos de usuario y <strong>no se conecta a internet</strong>, para evitar el rastreo.</p>
+          <p class="muted">PirateBox está bajo licencia GPLv3.</p>
+        </div>
+      </section>
+
+    </div><!-- //primary -->
+
+    <!-- COLUMNA LATERAL -->
+    <div class="secondary">
+
+      <aside class="box" id="red">
+        <div class="box-head">RED // INFO</div>
+        <div class="box-body">
+          <p><span class="lbl">SSID:</span> <strong>Frankie</strong></p>
+          <p><span class="lbl">HOST:</span> <a href="/">piratebox.lan</a></p>
+          <p><span class="lbl">INTERNET:</span> <span class="led off"></span>desconectado</p>
+          <p><span class="lbl">CIFRADO:</span> abierto / sin clave</p>
+        </div>
+      </aside>
+
+      <aside class="box" id="estado">
+        <div class="box-head">ESTADO // STATUS</div>
+        <div class="box-body">
+          <p><span class="lbl">NODOS:</span> <span id="station" class="muted">…</span></p>
+          <p><span class="lbl">DISCO:</span></p>
+          <div id="diskusage" class="muted">…</div>
+          <form id="du_form">
+            <button type="submit" class="button" id="du_form_button" title="El disco solo se refresca cada 5 minutos">Refrescar</button>
+          </form>
+        </div>
+      </aside>
+
+      <aside class="box" id="visitantes">
+        <div class="box-head">VISITANTES // VISITS</div>
+        <div class="box-body visitors">
+          <div class="visit-count" id="visitCount">…</div>
+          <p class="note" id="visitNote">contando…</p>
+        </div>
+      </aside>
+
+      <aside class="box">
+        <div class="box-head">REGLAS // RULES</div>
+        <div class="box-body">
+          <ul class="rules">
+            <li>Comparte libremente, no molestes.</li>
+            <li>Nada de datos personales ajenos.</li>
+            <li>Respeta a l@s demás nodos.</li>
+            <li>Recuerda: esto es offline.</li>
+          </ul>
+        </div>
+      </aside>
+
+    </div><!-- //secondary -->
+  </div><!-- //main-grid -->
+</main>
+
+<script>
+(function(){
+  "use strict";
+
+  // Subida: usar el mismo host por si no resuelve piratebox.lan
+  var up = location.hostname + ":8080";
+  document.querySelectorAll('.up-link, [data-up]').forEach(function(a){
+    if (a.tagName === 'A') a.href = "http://" + up;
+  });
+  var iframe = document.getElementById('uploadframe');
+  if (iframe) iframe.src = "http://" + up;
+
+  // Contador de visitantes
+  function initVisits(){
+    var el = document.getElementById('visitCount');
+    var note = document.getElementById('visitNote');
+    if (!el) return;
+    function show(n, label){
+      el.textContent = ('0000' + n).slice(-4);
+      note.textContent = label;
+    }
+    fetch('/cgi-bin/visits.py', { cache:'no-store' })
+      .then(function(r){ if (!r.ok) throw 0; return r.text(); })
+      .then(function(t){
+        var n = parseInt(t.trim(), 10);
+        if (isNaN(n)) throw 0;
+        show(n, 'visitas totales en esta PirateBox');
+      })
+      .catch(function(){
+        var KEY = 'heyfrankie_visits';
+        var n = parseInt(localStorage.getItem(KEY) || '0', 10) || 0;
+        if (!sessionStorage.getItem('heyfrankie_counted')) {
+          n += 1;
+          try {
+            localStorage.setItem(KEY, String(n));
+            sessionStorage.setItem('heyfrankie_counted', '1');
+          } catch (e) {}
+        }
+        show(n, 'tus visitas (contador local)');
+      });
+  }
+
+  // Timestamp del chat
+  function stamp(){ var t = document.getElementById('timestamp'); if(t) t.value = Math.round(Date.now()/1000); }
+  var colorRadios = document.querySelectorAll('input[name=colopt]');
+  colorRadios.forEach(function(r){
+    r.addEventListener('change', function(){ document.getElementById('colorField').value = this.value; });
+  });
+
+  function setBox(id, msg){ var el = document.getElementById(id); if(el) el.innerHTML = msg; }
+
+  function loadStation(){
+    fetch('/station_cnt.txt').then(function(r){ return r.text(); })
+      .then(function(t){ setBox('station', t.trim() || '—'); })
+      .catch(function(){ setBox('station', '—'); });
+  }
+  function loadDisk(){
+    fetch('/diskusage.html').then(function(r){ return r.text(); })
+      .then(function(t){ setBox('diskusage', t); })
+      .catch(function(){ setBox('diskusage', '—'); });
+  }
+  function loadChat(){
+    fetch('/chat_content.html').then(function(r){ return r.text(); })
+      .then(function(t){ var sb = document.getElementById('shoutbox'); if(sb) sb.innerHTML = t; })
+      .catch(function(){});
+  }
+
+  // Enviar mensaje
+  var form = document.getElementById('sb_form');
+  if (form) form.addEventListener('submit', function(e){
+    e.preventDefault();
+    stamp();
+    var btn = document.getElementById('send-button');
+    btn.disabled = true; btn.textContent = '…';
+    fetch('/cgi-bin/psowrte.py', { method:'POST', body:new URLSearchParams(new FormData(form)) })
+      .then(function(){ loadChat(); form.querySelector('.message').value = ''; })
+      .catch(function(){})
+      .finally(function(){ btn.disabled = false; btn.textContent = 'Enviar'; });
+  });
+
+  // Refrescar disco
+  var du = document.getElementById('du_form');
+  if (du) du.addEventListener('submit', function(e){
+    e.preventDefault();
+    var b = document.getElementById('du_form_button');
+    b.disabled = true; b.textContent = '…';
+    fetch('/cgi-bin/diskwrite.py', { method:'POST' })
+      .then(function(){ loadDisk(); })
+      .catch(function(){})
+      .finally(function(){ b.disabled = false; b.textContent = 'Refrescar'; });
+  });
+
+  // Carga inicial + refresco
+  initVisits(); loadStation(); loadDisk(); loadChat();
+  setInterval(loadChat, 10000);
+  setInterval(loadStation, 30000);
+})();
+</script>
+</body>
+</html>
